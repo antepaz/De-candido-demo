@@ -646,7 +646,60 @@ img{display:block;max-width:100%}
   .reveal{opacity:1;transform:none}
 }
 
-/* RESPONSIVE */
+/* AJUSTES EXCLUSIVOS PARA PC */
+@media(min-width:761px){
+
+  /* SEDES: TÍTULO CENTRADO Y DOS COLUMNAS */
+  .store-layout{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:38px;
+  }
+
+  .store-intro{
+    position:static;
+    text-align:center;
+  }
+
+  .store-intro .section-title{
+    max-width:700px;
+    margin-inline:auto;
+  }
+
+  .store-intro .section-desc{
+    margin-inline:auto;
+  }
+
+  .store-note{
+    max-width:600px;
+    margin:22px auto 0;
+  }
+
+  .store-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:14px;
+  }
+
+  /* DEPARTAMENTOS: TRES ARRIBA Y DOS ABAJO */
+  .category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:16px;
+  }
+
+  .category-card:nth-child(-n+3){
+    grid-column:span 2;
+  }
+
+  .category-card:nth-child(4),
+  .category-card:nth-child(5){
+    grid-column:span 3;
+  }
+}
+
+/* RESPONSIVE ORIGINAL PARA TABLETS Y MÓVILES */
 @media(max-width:1000px){
   .nav-left{gap:15px}
   .nav-link{font-size:12px}
@@ -655,6 +708,7 @@ img{display:block;max-width:100%}
   .feature-grid{gap:40px}
   .store-layout{gap:35px}
 }
+
 @media(max-width:760px){
   .container{width:min(100% - 34px,var(--max))}
   .site-header{height:88px}
@@ -847,10 +901,7 @@ img{display:block;max-width:100%}
 
       <div class="feature-visual reveal">
         <div class="feature-photo">
-          <img
-            src="https://i.postimg.cc/SRPTFtYH/1796665310407-2.jpg"
-            alt="Sede de De Cándido"
-            loading="lazy">
+          <img src="https://i.postimg.cc/SRPTFtYH/1796665310407-2.jpg" alt="Sede de De Cándido" loading="lazy">
         </div>
         <div class="feature-sticker">
           <strong>70 años</strong>
@@ -1237,7 +1288,7 @@ img{display:block;max-width:100%}
   </section>
 </main>
 
-<!-- PIE DE PÁGINA: SE CONSERVA LA INFORMACIÓN ORIGINAL -->
+<!-- PIE DE PÁGINA -->
 <footer class="footer">
   <div class="container">
 
@@ -1451,4 +1502,5 @@ window.addEventListener('resize',()=>{
 
 </body>
 </html>
+
 
