@@ -709,6 +709,36 @@ img{display:block;max-width:100%}
   .store-layout{gap:35px}
 }
 
+/*
+  CORRECCIÓN DEFINITIVA DE DEPARTAMENTOS PARA PC
+
+  Esta regla va DESPUÉS del bloque max-width:1000px.
+  Así evita que la cuadrícula de tres columnas sobrescriba
+  la distribución de seis columnas en ventanas de PC
+  entre 761px y 1000px.
+
+  3 tarjetas superiores: 2 columnas cada una.
+  2 tarjetas inferiores: 3 columnas cada una.
+
+  No afecta a móviles porque solo se aplica desde 761px.
+*/
+@media(min-width:761px){
+  .category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:16px;
+  }
+
+  .category-card:nth-child(-n+3){
+    grid-column:span 2;
+  }
+
+  .category-card:nth-child(4),
+  .category-card:nth-child(5){
+    grid-column:span 3;
+  }
+}
+
 @media(max-width:760px){
   .container{width:min(100% - 34px,var(--max))}
   .site-header{height:88px}
@@ -1502,5 +1532,6 @@ window.addEventListener('resize',()=>{
 
 </body>
 </html>
+
 
 
